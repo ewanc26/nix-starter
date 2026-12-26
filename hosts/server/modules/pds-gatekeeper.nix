@@ -32,7 +32,6 @@ let
   gkUrl = "http://${gkHost}:${toString gkPort}";
 in
 {
-  # -- PDS Gatekeeper service --------------------------------------------------
   services.pds-gatekeeper = {
     enable = true;
     # Reuse the same env file that bluesky-pds reads from /srv/pds/pds.env.
@@ -50,7 +49,6 @@ in
     };
   };
 
-  # -- Systemd tweaks ----------------------------------------------------------
   systemd.services.pds-gatekeeper = {
     after = [ "bluesky-pds.service" ];
     wants = [ "bluesky-pds.service" ];
@@ -60,7 +58,6 @@ in
     };
   };
 
-  # -- nginx routes ------------------------------------------------------------
   # These four endpoints are intercepted by gatekeeper before the catch-all
   # "/" location in pds.nix. Priority 500 < 1000 (default) ensures they are
   # written earlier in the nginx config and matched first.

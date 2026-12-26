@@ -32,7 +32,6 @@
 #      sudo chmod 400 /var/lib/cloudflared/<tunnelId>.json"
 { ... }:
 let
-  # ── Tunnel configuration ────────────────────────────────────────────────────
   # TODO: replace with the UUID from `cloudflared tunnel create server`.
   tunnelId = "00000000-0000-0000-0000-000000000000";
   credentialsFile = "/var/lib/cloudflared/${tunnelId}.json";

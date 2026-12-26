@@ -3,7 +3,6 @@
 # See README.md for setup instructions.
 { pkgs, lib, ... }:
 let
-  # ── Desktop toggle ──────────────────────────────────────────────────────────
   # Set to true to enable a minimal KDE Plasma 6 desktop environment.
   # Set to false (the default) for a pure TUI system with no display server.
   enableDesktop = false;
@@ -14,18 +13,15 @@ in
     ./home.nix
   ];
 
-  # ── Boot ──────────────────────────────────────────────────────────────────
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.tmp.cleanOnBoot = true;
 
-  # ── Networking ────────────────────────────────────────────────────────────
   networking.hostName = "as-the-gods-intended";
   networking.networkmanager.enable = true;
   networking.firewall.enable = true;
 
-  # ── Locale ────────────────────────────────────────────────────────────────
   time.timeZone = "Europe/London";
   i18n.defaultLocale = "en_GB.UTF-8";
   console = {
@@ -33,7 +29,6 @@ in
     keyMap = "uk";
   };
 
-  # ── User ──────────────────────────────────────────────────────────────────
   # TODO: replace "friend" with the actual username before deploying.
   # Also update home.nix (username and homeDirectory) to match.
   users.users.friend = {
@@ -52,7 +47,6 @@ in
   # Enable zsh system-wide so it is a valid login shell.
   programs.zsh.enable = true;
 
-  # ── System packages ───────────────────────────────────────────────────────
   # User-facing tools with configuration are managed declaratively in home.nix.
   # This list covers utilities useful to all users (including root) and tools
   # that don't have meaningful per-user config.
@@ -71,7 +65,6 @@ in
     arduino-cli
   ];
 
-  # ── Desktop (optional) ────────────────────────────────────────────────────
   # Enabled by setting enableDesktop = true at the top of this file.
   # Provides a minimal KDE Plasma 6 session via Wayland + SDDM.
   # Heavy or unwanted KDE bundled apps are excluded to keep the install lean.
@@ -111,13 +104,11 @@ in
     pulse.enable = true;
   };
 
-  # ── Services ──────────────────────────────────────────────────────────────
   services.openssh = {
     enable = true;
     settings.PasswordAuthentication = true;
   };
 
-  # ── Nix ───────────────────────────────────────────────────────────────────
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"

@@ -13,7 +13,6 @@ let
   pdsPort = pdsConfig.port;
 in
 {
-  # -- AT Protocol PDS ---------------------------------------------------------
   # Secrets are loaded from an env file you create manually on the server.
   # See README.md -- "PDS secrets" -- for exactly what to put in it.
   services.bluesky-pds = {
@@ -28,7 +27,6 @@ in
     };
   };
 
-  # -- nginx vhost -------------------------------------------------------------
   # Plain HTTP -- cloudflared routes external HTTPS traffic here; nginx proxies
   # to the PDS daemon. No ACME cert needed; Cloudflare terminates TLS.
   # nginx itself is enabled and tuned in default.nix.
@@ -39,7 +37,6 @@ in
     };
   };
 
-  # -- Persistent directory ----------------------------------------------------
   systemd.tmpfiles.rules = [
     "d ${pdsDataDir} 0750 bluesky-pds bluesky-pds -"
   ];

@@ -5,7 +5,6 @@
 # See README.md for setup instructions.
 { pkgs, ... }:
 let
-  # ── Configuration ─────────────────────────────────────────────────────────
   # TODO: set these before deploying.
   adminUser = "admin"; # your desired username
 
@@ -29,13 +28,11 @@ in
     ./modules/mastodon.nix
   ];
 
-  # ── Boot ──────────────────────────────────────────────────────────────────
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.tmp.cleanOnBoot = true;
 
-  # ── Networking ────────────────────────────────────────────────────────────
   networking.hostName = "server";
   networking.networkmanager.enable = true;
 
@@ -45,12 +42,10 @@ in
     allowedTCPPorts = [ 22 ];
   };
 
-  # ── Locale ────────────────────────────────────────────────────────────────
   time.timeZone = "UTC";
   i18n.defaultLocale = "en_GB.UTF-8";
   console.keyMap = "uk";
 
-  # ── User ──────────────────────────────────────────────────────────────────
   # TODO: replace adminUser above, then add your SSH public key below.
   # Password login is disabled — you must add a public key before deploying.
   users.users.${adminUser} = {
@@ -63,7 +58,6 @@ in
     ];
   };
 
-  # ── Packages ──────────────────────────────────────────────────────────────
   environment.systemPackages = with pkgs; [
     atproto-goat # official AT Proto account management CLI
     cloudflared # tunnel CLI — useful for setup and inspection
@@ -75,7 +69,6 @@ in
     nano
   ];
 
-  # ── SSH — hardened, key-only ───────────────────────────────────────────────
   services.openssh = {
     enable = true;
     ports = [ 22 ];
@@ -90,7 +83,6 @@ in
     };
   };
 
-  # ── fail2ban — ban IPs that hammer SSH ────────────────────────────────────
   services.fail2ban = {
     enable = true;
     maxretry = 5;
@@ -105,7 +97,6 @@ in
     };
   };
 
-  # ── nginx — shared reverse proxy ──────────────────────────────────────────
   # Serves plain HTTP on localhost only — Cloudflare terminates TLS at the edge.
   # Each module in modules/ merges its own virtualHost entries in here.
   services.nginx = {
@@ -116,7 +107,6 @@ in
     # No recommendedTlsSettings — no server-side TLS with a CF tunnel.
   };
 
-  # ── Maintenance ───────────────────────────────────────────────────────────
   services.fstrim.enable = true;
   services.timesyncd.enable = true;
 
@@ -125,7 +115,6 @@ in
     MaxRetentionSec=1month
   '';
 
-  # ── Nix ───────────────────────────────────────────────────────────────────
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
