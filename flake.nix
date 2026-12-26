@@ -9,7 +9,6 @@
 {
   description = "nix-starter — beginner-friendly NixOS configurations";
 
-  # ── Inputs ───────────────────────────────────────────────────────────────
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
     home-manager = {
@@ -23,7 +22,6 @@
     tgirlpkgs.url = "github:tgirlcloud/pkgs";
   };
 
-  # ── Outputs ──────────────────────────────────────────────────────────────
   outputs =
     {
       nixpkgs,

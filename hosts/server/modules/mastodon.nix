@@ -5,7 +5,6 @@
 # ACME and SSL are forced off — TLS is terminated at Cloudflare's edge.
 { lib, ... }:
 let
-  # ── Mastodon configuration ─────────────────────────────────────────────────
   # TODO: set these before deploying.
   hostname = "social.example.com"; # must match the ingress hostname in cloudflare-tunnel.nix
 
@@ -19,7 +18,6 @@ let
   secretsDir = "/srv/mastodon/secrets";
 in
 {
-  # ── Mastodon ──────────────────────────────────────────────────────────────
   services.mastodon = {
     enable = true;
     localDomain = hostname;
@@ -57,7 +55,6 @@ in
     depends = [ "/srv" ];
   };
 
-  # ── Override the mastodon-generated nginx vhost ────────────────────────────
   # configureNginx = true would normally enable ACME and forceSSL. We force
   # both off because Cloudflare terminates TLS at the edge; nginx only needs
   # to serve plain HTTP on localhost.
@@ -66,7 +63,6 @@ in
     forceSSL = lib.mkForce false;
   };
 
-  # ── Persistent secrets directory ───────────────────────────────────────────
   systemd.tmpfiles.rules = [
     "d ${mastodonDataDir}         0750 mastodon mastodon -"
     "d ${secretsDir}              0700 mastodon mastodon -"

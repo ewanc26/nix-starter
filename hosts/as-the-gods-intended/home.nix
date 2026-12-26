@@ -14,7 +14,6 @@
     home.homeDirectory = "/home/friend";
     home.stateVersion = "25.11";
 
-    # ── zsh ─────────────────────────────────────────────────────────────────
     programs.zsh = {
       enable = true;
       history = {
@@ -30,18 +29,14 @@
         zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
       '';
       shellAliases = {
-        # eza
         ls = "eza --icons --group-directories-first";
         ll = "eza --icons --group-directories-first -l";
         la = "eza --icons --group-directories-first -la";
         lt = "eza --icons --tree --level=2";
-        # bat
         cat = "bat --paging=never";
-        # navigation
         ".." = "cd ..";
         "..." = "cd ../..";
         mkdir = "mkdir -p";
-        # NixOS rebuild
         nrs = "sudo nixos-rebuild switch --flake /etc/nixos#as-the-gods-intended";
       };
       sessionVariables = {
@@ -50,13 +45,11 @@
       };
     };
 
-    # ── fzf ─────────────────────────────────────────────────────────────────
     programs.fzf = {
       enable = true;
       enableZshIntegration = true;
     };
 
-    # ── git ─────────────────────────────────────────────────────────────────
     # TODO: fill in name and email before first use.
     programs.git = {
       enable = true;
@@ -82,7 +75,6 @@
       };
     };
 
-    # ── tmux ────────────────────────────────────────────────────────────────
     programs.tmux = {
       enable = true;
       prefix = "C-a";
@@ -122,7 +114,6 @@
       '';
     };
 
-    # ── bat ─────────────────────────────────────────────────────────────────
     programs.bat = {
       enable = true;
       config = {
@@ -132,7 +123,6 @@
       };
     };
 
-    # ── btop ────────────────────────────────────────────────────────────────
     programs.btop = {
       enable = true;
       settings = {
@@ -147,7 +137,6 @@
       };
     };
 
-    # ── fastfetch ───────────────────────────────────────────────────────────
     programs.fastfetch = {
       enable = true;
       settings = {
@@ -172,7 +161,6 @@
       };
     };
 
-    # ── helix ───────────────────────────────────────────────────────────────
     # If you already have a Helix config you prefer, replace the values below.
     # All Helix settings: https://docs.helix-editor.com/configuration.html
     programs.helix = {
